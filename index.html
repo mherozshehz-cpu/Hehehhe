@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#e6f0ff);
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+  text-align:center;
+}
+
+.container{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  width:320px;
+}
+
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#yes{
+  background:#ff5fa2;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+}
+
+.hidden{
+  display:none;
+}
+
+.card{
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="questionBox">
+  <h2>Will you be my Valentine?</h2>
+  <button id="yes" onclick="showBirthday()">Yes</button>
+  <button id="no" onclick="fakeYes()">No</button>
+</div>
+
+<div class="container hidden" id="birthdayBox">
+  <h2>Wait...</h2>
+  <p>Today is your birthday, but still you are my Valentine 💖</p>
+  <button onclick="openCard()">Open Card</button>
+</div>
+
+<div class="container hidden card" id="cardBox">
+  <h3>Happy Birthday</h3>
+  <p>
+Hey love, this may not be much, but it comes from the heart. I am so grateful for you and the happiness you bring into my life. You truly mean a lot to me. Wishing you the happiest birthday ever, sweet heart. May this year bring you joy, success, and endless smiles. Happy Birthday to you.
+  </p>
+</div>
+
+<script>
+function showBirthday(){
+  document.getElementById("questionBox").classList.add("hidden");
+  document.getElementById("birthdayBox").classList.remove("hidden");
+}
+
+function fakeYes(){
+  // playful trick
+  document.getElementById("questionBox").innerHTML =
+  "<h2>Oh… you clicked No 😌</h2><p>But it still means Yes 💖</p>";
+  setTimeout(showBirthday,1500);
+}
+
+function openCard(){
+  document.getElementById("birthdayBox").classList.add("hidden");
+  document.getElementById("cardBox").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
